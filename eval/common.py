@@ -44,7 +44,9 @@ def run_metadata() -> dict:
 
 
 def load_repos():
+    from repograph.cli import load_dotenv
     from repograph.repo import load_or_index
+    load_dotenv(ROOT / ".env")
     from repograph.retrieve import Retriever
     out = {}
     for name, url in REPOS.items():

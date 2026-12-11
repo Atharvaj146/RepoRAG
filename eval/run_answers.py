@@ -96,8 +96,8 @@ def main(argv=None):
             print(f"{q['id']:7s} " + "  ".join(f"{m}={rec['modes'][m]['score']}" for m in args.modes), flush=True)
             if not llm.LAST_CACHED:
                 time.sleep(args.pause)
-    except llm.QuotaExceeded as e:
-        print(f"STOPPED: {e} Re-run the same command later to resume ({len(done)}/36 done).")
+    except llm.LLMError as e:  # daily quota, or every model failing: keep what is done, resume later
+        print(f"STOPPED: {str(e)[:500]}\nRe-run the same command later to resume ({len(done)}/36 done).")
     print(f"uncached LLM calls this run: {calls}")
 
     rows = list(done.values())
