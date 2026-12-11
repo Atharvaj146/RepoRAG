@@ -30,6 +30,13 @@ class LLMError(RuntimeError):
     pass
 
 
+class QuotaExceeded(LLMError):
+    """Daily free-tier limit reached: trying other models would only burn more requests."""
+
+
+LAST_CACHED = False  # whether the most recent chat() call was served from the disk cache
+
+
 def _provider() -> tuple[str, str, list[str]]:
     custom = [m.strip() for m in os.environ.get("REPOGRAPH_MODELS", "").split(",") if m.strip()]
     if os.environ.get("OPENROUTER_API_KEY"):
@@ -56,11 +63,14 @@ def _discover_free_models() -> list[str]:
 def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 1200,
          use_cache: bool = True) -> tuple[str, str]:
     """Return (text, model). Cached on disk by request content."""
+    global LAST_CACHED
     key = hashlib.sha256(json.dumps([messages, temperature, max_tokens], sort_keys=True).encode()).hexdigest()
     path = CACHE_DIR / f"{key}.json"
     if use_cache and path.exists():
         d = json.loads(path.read_text(encoding="utf-8"))
+        LAST_CACHED = True
         return d["text"], d["model"]
+    LAST_CACHED = False
 
     from openai import OpenAI
     base_url, api_key, models = _provider()
@@ -81,6 +91,9 @@ def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 1200,
             path.write_text(json.dumps({"text": text, "model": model}), encoding="utf-8")
             return text, model
         except Exception as e:  # rate limit, model removed, provider error -> next model
+            msg = str(e).lower()
+            if getattr(e, "status_code", None) == 429 and ("per-day" in msg or "per day" in msg):
+                raise QuotaExceeded(f"Daily free-model limit reached ({model}).") from e
             errors.append(f"{model}: {type(e).__name__}: {str(e)[:160]}")
         if not candidates and not discovered and base_url == OPENROUTER_URL:
             discovered = True
