@@ -29,7 +29,7 @@ symbols and evidence), and several candidate answers. Grade each candidate indep
   1 = partially correct: some right symbols or steps, but misses important ones or contains a notable error
   0 = wrong, mostly unsupported, or says "not found" although the reference has an answer
 Extra correct detail beyond the reference is fine. Do not reward length or confidence.
-Reply with JSON only: {"answer_1": {"score": 0, "reason": "..."}, "answer_2": {"score": 0, "reason": "..."}}"""
+Keep each reason under 25 words. Reply with JSON only: {"answer_1": {"score": 0, "reason": "..."}, "answer_2": {"score": 0, "reason": "..."}}"""
 
 
 def judge(q: dict, answers: list[str]) -> list[dict]:
@@ -37,7 +37,7 @@ def judge(q: dict, answers: list[str]) -> list[dict]:
     cands = "\n\n".join(f"### answer_{i + 1}\n{a}" for i, a in enumerate(answers))
     text, model = llm.chat([{"role": "system", "content": JUDGE_SYSTEM},
                             {"role": "user", "content": f"Question: {q['question']}\n\nREFERENCE:\n{ref}\n\n{cands}"}],
-                           max_tokens=500)
+                           max_tokens=3000)
     m = re.search(r"\{.*\}", text, flags=re.S)
     data = json.loads(m.group(0)) if m else {}
     out = []
