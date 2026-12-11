@@ -1,0 +1,29 @@
+{
+  "git_commit": "04ddaee1064cb510c766143b47a51a0b02f71972",
+  "git_dirty": false,
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.32.0",
+    "rank-bm25": "0.2.2",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "openai": "3.66.0"
+  },
+  "repos": {
+    "requests": "https://github.com/psf/requests/tree/76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+    "click": "https://github.com/pallets/click/tree/656c391b60c93f2cb052967f7e9c66a8d678900d"
+  },
+  "kind": "retrieval",
+  "k": 10,
+  "modes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "n_questions": 36,
+  "started": "2026-12-11T10:41:14+00:00"
+}
