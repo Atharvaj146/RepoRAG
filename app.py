@@ -98,7 +98,8 @@ def render_answer(item, repo):
                         f":gray[{reason}]")
     with tab_graph:
         nodes = [c.node for c in cites]
-        st.iframe(subgraph_html(repo.G, nodes, r.edges, r.targets, {c.node: c.n for c in cites}), height=480)
+        named = [g[0] for g in r.mentions] or r.targets  # best match per mention, not every candidate
+        st.iframe(subgraph_html(repo.G, nodes, r.edges, named, {c.node: c.n for c in cites}), height=480)
         st.caption("Red border = symbol named in the question · solid arrow = CALLS · dashed blue = guessed "
                    "call (dynamic dispatch) · orange = INHERITS · grey dashed = CONTAINS. Hover for details.")
     with tab_facts:
