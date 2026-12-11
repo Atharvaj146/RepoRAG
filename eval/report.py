@@ -69,6 +69,11 @@ def render(name: str) -> str:
                          f"**{s['relationship']['mean_score']:.2f}** | "
                          + " | ".join(f"{s[t]['mean_score']:.2f}" if t in s else "–" for t in TYPES)
                          + f" | {f'{lat:.0f} s' if lat else '–'} |")
+        if n_done < n_q:
+            ids = [json.loads(x)["id"] for x in (run / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
+            lines += ["", f"⚠️ **Partial run:** only {n_done} of {n_q} questions judged so far "
+                          f"({', '.join(ids)}); the free tier allows ~50 LLM calls/day and the run resumes daily. "
+                          "These are not yet representative of all question types."]
     else:
         lines += ["", "_Answer-correctness run not finished yet (free-tier daily quota)._"]
     return "\n".join(lines)

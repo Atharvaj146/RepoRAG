@@ -1,0 +1,61 @@
+{
+  "n_questions_done": 10,
+  "modes": {
+    "A": {
+      "all": {
+        "n": 10,
+        "mean_score": 1,
+        "pct_correct(2)": 0.3
+      },
+      "relationship": {
+        "n": 10,
+        "mean_score": 1,
+        "pct_correct(2)": 0.3
+      },
+      "callers": {
+        "n": 4,
+        "mean_score": 0.5,
+        "pct_correct(2)": 0
+      },
+      "impact": {
+        "n": 4,
+        "mean_score": 1.25,
+        "pct_correct(2)": 0.5
+      },
+      "flow": {
+        "n": 2,
+        "mean_score": 1.5,
+        "pct_correct(2)": 0.5
+      },
+      "answer_latency_s_median": 10.8
+    },
+    "D": {
+      "all": {
+        "n": 10,
+        "mean_score": 1.9,
+        "pct_correct(2)": 0.9
+      },
+      "relationship": {
+        "n": 10,
+        "mean_score": 1.9,
+        "pct_correct(2)": 0.9
+      },
+      "callers": {
+        "n": 4,
+        "mean_score": 2,
+        "pct_correct(2)": 1
+      },
+      "impact": {
+        "n": 4,
+        "mean_score": 1.75,
+        "pct_correct(2)": 0.75
+      },
+      "flow": {
+        "n": 2,
+        "mean_score": 2,
+        "pct_correct(2)": 1
+      },
+      "answer_latency_s_median": 16.8
+    }
+  }
+}

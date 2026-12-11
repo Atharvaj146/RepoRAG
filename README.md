@@ -27,7 +27,14 @@ Run [`results/2026-12-11-v1/`](results/2026-12-11-v1/) · code commit `04ddaee` 
 
 Router accuracy (mode D strategy = question type): **86%** (5 misrouted: rq-f2: flow -> explain, rq-l3: lookup -> explain, rq-e2: explain -> callers, ck-f1: flow -> lookup, ck-e3: explain -> lookup).
 
-_Answer-correctness run not finished yet (free-tier daily quota)._
+**Answer correctness: LLM judge, 0 / 1 / 2 against the hand-checked reference** (10/36 questions; blind, order shuffled; same free model family judges)
+
+| Mode | mean score all | fully correct (2) all | **mean score relationship** | lookup | callers | impact | flow | explain | median answer latency |
+|---|---|---|---|---|---|---|---|---|---|
+| A · vector only | 1.00 | 30% | **1.00** | – | 0.50 | 1.25 | 1.50 | – | 11 s |
+| D · C + router (full system) | 1.90 | 90% | **1.90** | – | 2.00 | 1.75 | 2.00 | – | 17 s |
+
+⚠️ **Partial run:** only 10 of 36 questions judged so far (rq-c1, rq-c2, rq-c3, rq-c4, rq-i1, rq-i2, rq-i3, rq-i4, rq-f1, rq-f2); the free tier allows ~50 LLM calls/day and the run resumes daily. These are not yet representative of all question types.
 <!-- RESULTS:END -->
 
 Every number above is produced by `python -m eval.report` from the files in `results/`; nothing is typed by hand.
